@@ -73,6 +73,7 @@ namespace JLOR
             // Must be initialised before UpdateRunner.Start() runs on the next frame.
             UpdateSettings.Initialize(Config);
             LogInfo($"Auto-update is {(UpdateSettings.Enabled ? "enabled" : "disabled")} (config: Updates/AutoUpdate).");
+            UpdateRunner.Spawn();
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
