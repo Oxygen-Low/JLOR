@@ -4,6 +4,7 @@ using BepInEx.Logging;
 using HarmonyLib;
 using JLOR.Patches;
 using JLOR.UI;
+using JLOR.Update;
 using LoG.LBY.Game;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -50,7 +51,7 @@ namespace JLOR
             Instance = this;
             Logger = base.Logger;
 
-            string banner = $"=== {PLUGIN_NAME} v{PLUGIN_VERSION} Initializing ===";
+            string banner = $"=== {PLUGIN_NAME} (build {BuildInfo.Version}) Initializing ===";
             LogInfo(banner);
 
             try
@@ -68,6 +69,10 @@ namespace JLOR
             SceneManager.sceneLoaded += OnSceneLoaded;
 
             LogInfo("SceneManager.sceneLoaded registered.");
+
+            // Must be initialised before UpdateRunner.Start() runs on the next frame.
+            UpdateSettings.Initialize(Config);
+            LogInfo($"Auto-update is {(UpdateSettings.Enabled ? "enabled" : "disabled")} (config: Updates/AutoUpdate).");
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
