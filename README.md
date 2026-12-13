@@ -16,8 +16,6 @@ This mod was created since the Jumplight Odyssey developers abandoned the game (
 
 This mod is aimed at fixing bugs the developers didn't fix, improving core game features, and potentially adding more content or balance changes. Multiplayer is one of the main features that are planned, after a majority of the bugs have been fixed. Custom sandboxed Lua mods, and a full mod repository is also planned, likely gonna be at JLOR.oxygenlow.com/mods (you'll need an account at oxygenlow.com to publish mods though downloading and auto-updating mods is free).
 
-The mod auto-updates, you can disable it in settings.
-
 The primary bugs I found and have (or will be) fixed are:
 
 - The topbar tooltips almost always displaying inaccurate/false information
@@ -53,4 +51,6 @@ Then run the game once and close it.
 
 
 Place the mod .dll files in BepInEx\plugins.
+
+The mod auto-updates, you can disable it in settings.
 
