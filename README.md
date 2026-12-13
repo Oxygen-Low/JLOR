@@ -2,8 +2,6 @@
 
 UNOFFICIAL mod aimed primarily at fixing bugs and (rarely) adding new content to the discontinued game [Jumplight Odyssey](https://store.steampowered.com/app/1893820/Jumplight_Odyssey/).
 
-Currently work in progress, you can report any bugs you find in the game and it will be patched in the mod on release (use issues!!). I will try to respond and fix any bugs reported via issues before the mod releases.
-
 The mod will be discontinued if the developers decide to continue development on Jumplight Odyssey.
 
 This ENTIRE mod is unofficial. All the mod's code is under Unlicense.
