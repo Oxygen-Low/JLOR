@@ -1,0 +1,149 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <!-- Single source of truth for the build number. Bump version.txt by 1 for every shipped build. -->
+    <JlorVersion>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)version.txt').Trim())</JlorVersion>
+    <AssemblyName>JumplightOdysseyRecontinuedv$(JlorVersion)</AssemblyName>
+    <RootNamespace>JLOR</RootNamespace>
+    <Version>0.$(JlorVersion).0</Version>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <NoWarn>$(NoWarn);MSB3277</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="refs\**" />
+    <Compile Remove="tests\**" />
+    <None Remove="refs\**" />
+    <!-- Read back at runtime by JLOR.Update.BuildInfo. -->
+    <AssemblyMetadata Include="JlorVersion" Value="$(JlorVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="HarmonyX" Version="2.10.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>refs\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>refs\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>refs\UnityEngine.UI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>refs\UnityEngine.UIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>refs\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>refs\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>refs\Unity.TextMeshPro.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.LBY.Game">
+      <HintPath>refs\LoG.LBY.Game.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core">
+      <HintPath>refs\LoG.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.UIManager">
+      <HintPath>refs\LoG.Core.UIManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.AppManager">
+      <HintPath>refs\LoG.Core.AppManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.Injection">
+      <HintPath>refs\LoG.Core.Injection.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.Kernel">
+      <HintPath>refs\LoG.Core.Kernel.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="DoozyRuntime">
+      <HintPath>refs\DoozyRuntime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Cinemachine">
+      <HintPath>refs\Cinemachine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>refs\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Core.Localization">
+      <HintPath>refs\Core.Localization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Localization">
+      <HintPath>refs\Unity.Localization.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Zenject">
+      <HintPath>refs\Zenject.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AstarPathfindingProject">
+      <HintPath>refs\AstarPathfindingProject.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UniTask">
+      <HintPath>refs\UniTask.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.Addressables">
+      <HintPath>refs\Unity.Addressables.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Unity.ResourceManager">
+      <HintPath>refs\Unity.ResourceManager.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>refs\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <PluginDir>D:\SteamLibrary\steamapps\common\Jumplight Odyssey\BepInEx\plugins</PluginDir>
+  </PropertyGroup>
+
+  <!-- BepInEx loads every DLL in plugins/. A stale versioned DLL plus the new one would be a
+       duplicate plugin GUID, so clear old copies before installing the fresh build. -->
+  <Target Name="RemoveStalePluginCopies" BeforeTargets="CopyToPlugins" Condition="Exists('$(PluginDir)')">
+    <ItemGroup>
+      <StalePluginFiles Include="$(PluginDir)\JumplightOdysseyRecontinued*.dll" />
+      <StalePluginFiles Include="$(PluginDir)\JumplightOdysseyRecontinued*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(StalePluginFiles)" ContinueOnError="true" />
+  </Target>
+
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('$(PluginDir)')">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDir)" />
+    <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(PluginDir)"
+          Condition="Exists('$(TargetDir)$(TargetName).pdb')" />
+  </Target>
+
+</Project>
