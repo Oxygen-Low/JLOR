@@ -56,7 +56,3 @@ Then run the game once and close it.
 
 Place the mod .dll files in BepInEx\plugins.
 
-
-
-If you want it to automatically update, also move the JLOR-AutoUpdate.dll into plugins, then it will check for updates every time you start the game and automatically update the mod.
-
