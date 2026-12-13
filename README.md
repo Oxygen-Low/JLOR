@@ -38,6 +38,16 @@ AI not attempting to consume food while starving
 
 
 
+Game crashes/freezes during saving due to thumbnail screenshot DirectX RenderTexture exhaustion and unhandled camera state errors
+
+
+
+Game crash (IndexOutOfRangeException) when assigning or reassigning crew members in the mission assignment screen
+
+
+
+Low hygiene visual effects (stink flies / odour lines) persisting indefinitely on crew members after hygiene is restored or showering
+
 
 
 \## Compatibility with existing saves
@@ -68,9 +78,13 @@ Then run the game once and close it.
 
 
 
-Place the mod .dll files in BepInEx\\plugins.
+(Recommended) Open BepInEx\\config\\BepInEx.cfg and set HideManagerGameObject = true. Jumplight Odyssey destroys the BepInEx manager object during startup.
 
 
 
-If you want it to automatically update, also move the JLOR-AutoUpdate.dll into plugins, then it will check for updates every time you start the game and automatically update the mod.
+Place the versioned mod DLL (for example `JumplightOdysseyRecontinuedv3.dll`) in BepInEx\\plugins.
+
+
+
+JLOR checks GitHub for a newer build every time the game starts. When one is found it downloads the new DLL, replaces the old one and restarts the game. Turn this off in Settings -> JLOR -> "Automatic updates", or set `AutoUpdate = false` in `BepInEx\\config\\com.jlor.jumplightodysseyrecontinued.cfg`.
 
