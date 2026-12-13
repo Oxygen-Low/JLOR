@@ -24,6 +24,9 @@
     <Compile Include="..\..\src\Update\ReleaseNaming.cs" Link="src\ReleaseNaming.cs" />
     <Compile Include="..\..\src\Update\GitHubRelease.cs" Link="src\GitHubRelease.cs" />
     <Compile Include="..\..\src\Update\ReleaseSelector.cs" Link="src\ReleaseSelector.cs" />
+    <Compile Include="..\..\src\Update\GamePathResolver.cs" Link="src\GamePathResolver.cs" />
+    <Compile Include="..\..\src\Update\InstallerScript.cs" Link="src\InstallerScript.cs" />
+    <Compile Include="..\..\src\Update\UpdateFiles.cs" Link="src\UpdateFiles.cs" />
   </ItemGroup>
 
 </Project>
