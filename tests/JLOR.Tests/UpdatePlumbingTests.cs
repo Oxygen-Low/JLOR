@@ -60,10 +60,12 @@ public class UpdatePlumbingTests
         string staged = Path.Combine(pluginDir, ".jlor-update", "JumplightOdysseyRecontinuedv2.dll");
         string exe = @"C:\Games\Jumplight Odyssey\jumplight odyssey.exe";
 
-        string script = InstallerScript.Build(pluginDir, staged, "JumplightOdysseyRecontinuedv2.dll", exe, 4321);
+        string script = InstallerScript.Build(pluginDir, staged, "JumplightOdysseyRecontinuedv2.dll", exe);
 
         Assert.Contains("chcp 65001", script);
-        Assert.Contains("PID eq 4321", script);
+        Assert.Contains("ping -n 2 127.0.0.1", script);
+        Assert.DoesNotContain("find ", script);
+        Assert.DoesNotContain("timeout", script);
         Assert.Contains("del /f /q \"" + pluginDir + "\\JumplightOdysseyRecontinued*.dll\"", script);
         Assert.Contains("copy /y \"" + staged + "\" \"" + Path.Combine(pluginDir, "JumplightOdysseyRecontinuedv2.dll") + "\"", script);
         Assert.Contains("start \"\" \"" + exe + "\"", script);

@@ -4,7 +4,9 @@ namespace JLOR.Update
 {
     /// <summary>
     /// The running game has the plugin DLL mapped, so it can never overwrite itself.
-    /// A detached cmd script waits for the game process to exit, swaps the DLL, and relaunches.
+    /// A detached cmd script waits for the file lock to drop, swaps the DLL, and relaunches.
+    /// Only cmd built-ins and ping.exe are used: find.exe/timeout.exe can be shadowed by
+    /// MSYS/Git installations on the player's PATH, which silently kills the script.
     /// </summary>
     public static class InstallerScript
     {
@@ -14,8 +16,7 @@ namespace JLOR.Update
             string pluginDirectory,
             string stagedFilePath,
             string targetFileName,
-            string gameExecutablePath,
-            int gameProcessId)
+            string gameExecutablePath)
         {
             var sb = new StringBuilder();
             void Line(string text) => sb.Append(text).Append("\r\n");
@@ -25,19 +26,12 @@ namespace JLOR.Update
             Line("setlocal EnableExtensions");
             Line("set /a tries=0");
             Line("");
-            Line(":wait");
-            Line("tasklist /FI \"PID eq " + gameProcessId + "\" /NH 2>nul | find /I \"jumplight\" >nul");
-            Line("if not errorlevel 1 (");
-            Line("  timeout /t 1 /nobreak >nul");
-            Line("  goto wait");
-            Line(")");
-            Line("");
             Line(":delete");
             Line("del /f /q \"" + pluginDirectory + "\\JumplightOdysseyRecontinued*.dll\" >nul 2>&1");
             Line("if not exist \"" + pluginDirectory + "\\JumplightOdysseyRecontinued*.dll\" goto copy");
             Line("set /a tries+=1");
             Line("if %tries% GEQ 60 goto launch");
-            Line("timeout /t 1 /nobreak >nul");
+            Line("ping -n 2 127.0.0.1 >nul");
             Line("goto delete");
             Line("");
             Line(":copy");
@@ -48,7 +42,7 @@ namespace JLOR.Update
             Line("if not errorlevel 1 goto launch");
             Line("set /a tries+=1");
             Line("if %tries% GEQ 60 goto launch");
-            Line("timeout /t 1 /nobreak >nul");
+            Line("ping -n 2 127.0.0.1 >nul");
             Line("goto copy_retry");
             Line("");
             Line(":launch");
