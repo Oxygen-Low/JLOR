@@ -10,8 +10,6 @@ This ENTIRE mod is unofficial. All the mod's code is under Unlicense.
 
 AI is used for most, if not all code since I don't really know much about Unity. I primarily use two LLMs for coding things like this: Gemini 3.8 Flash, and GPT 6 Astra.
 
-### The content below here is for when the mod releases, you can ignore it:
-
 # Features
 
 This mod was created since the Jumplight Odyssey developers abandoned the game (or temporarily halted development on the game), the game was left in a state with hundreds of bugs, almost unplayable for those who didn't want to lose a lot of progress or reload the game every 5 minutes.
@@ -20,7 +18,7 @@ This mod was created since the Jumplight Odyssey developers abandoned the game (
 
 This mod is aimed at fixing bugs the developers didn't fix, improving core game features, and potentially adding more content or balance changes. Multiplayer is one of the main features that are planned, after a majority of the bugs have been fixed. Custom sandboxed Lua mods, and a full mod repository is also planned, likely gonna be at JLOR.oxygenlow.com/mods (you'll need an account at oxygenlow.com to publish mods though downloading and auto-updating mods is free).
 
-
+The mod auto-updates, you can disable it in settings.
 
 The primary bugs I found and have (or will be) fixed are:
 
