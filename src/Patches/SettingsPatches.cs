@@ -142,8 +142,40 @@ namespace JLOR.Patches
                 return;
             }
 
-            // 2. Ensure JLOR category button exists in SettingOptionsLayout
+            // 2. The auto-update row is cloned from a live settings option button.
+            if (jlorScreen.ButtonTemplate == null)
+            {
+                var template = FindOptionButtonTemplate(layout);
+                if (template != null)
+                    jlorScreen.ButtonTemplate = template.gameObject;
+            }
+
+            // 3. Ensure JLOR category button exists in SettingOptionsLayout
             EnsureCategoryButton(screen, layout, jlorScreen);
+        }
+
+        private static UISelectable? FindOptionButtonTemplate(VerticalLayoutGroup layout)
+        {
+            try
+            {
+                for (int i = 0; i < layout.transform.childCount; i++)
+                {
+                    var child = layout.transform.GetChild(i);
+                    if (!child.gameObject.activeSelf || child.name == JlorButtonName)
+                        continue;
+
+                    var selectable = child.GetComponent<UISelectable>();
+                    if (selectable != null)
+                        return selectable;
+                }
+
+                return layout.GetComponentInChildren<UISelectable>(true);
+            }
+            catch (Exception ex)
+            {
+                Plugin.LogWarning($"Could not find a settings option button template: {ex.Message}");
+                return null;
+            }
         }
 
         private static JLORSettingsUIScreen? EnsureJLORSubScreen(SettingsUIScreen screen)
@@ -303,6 +335,7 @@ namespace JLOR.Patches
                     return null;
                 }
 
+                jlorScreen.CaptureContentRoot(clonedScreenGo);
                 CleanSubScreenContent(clonedScreenGo);
                 UpdateScreenTitle(clonedScreenGo, "JLOR");
 
@@ -417,22 +450,7 @@ namespace JLOR.Patches
                     return;
                 }
 
-                UISelectable? templateButton = null;
-                for (int i = 0; i < layout.transform.childCount; i++)
-                {
-                    var child = layout.transform.GetChild(i);
-                    var sel = child.GetComponent<UISelectable>();
-                    if (sel != null && child.gameObject.activeSelf)
-                    {
-                        templateButton = sel;
-                        break;
-                    }
-                }
-
-                if (templateButton == null)
-                {
-                    templateButton = layout.GetComponentInChildren<UISelectable>(true);
-                }
+                var templateButton = FindOptionButtonTemplate(layout);
 
                 if (templateButton == null)
                 {

@@ -1,6 +1,7 @@
 using System;
 using LoG.LBY.Game;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace JLOR.UI
 {
@@ -18,6 +19,47 @@ namespace JLOR.UI
     public class JLORSettingsUIScreen : SettingsScreenBase
     {
         public const string ScreenObjectName = "JLOR_SettingsScreen";
+
+        /// <summary>VerticalLayoutGroup inside this screen that used to hold the audio rows.</summary>
+        public Transform? ContentParent { get; set; }
+
+        /// <summary>Clone source for the auto-update row (a live settings option button).</summary>
+        public GameObject? ButtonTemplate { get; set; }
+
+        /// <summary>Must run before SettingsPatches.CleanSubScreenContent destroys the audio rows.</summary>
+        public void CaptureContentRoot(GameObject clonedScreenGo)
+        {
+            try
+            {
+                var slider = clonedScreenGo.GetComponentInChildren<SliderUIElement>(true);
+                Transform? cursor = slider != null ? slider.transform : null;
+
+                while (cursor != null && cursor != clonedScreenGo.transform)
+                {
+                    if (cursor.GetComponent<VerticalLayoutGroup>() != null)
+                    {
+                        ContentParent = cursor;
+                        break;
+                    }
+
+                    cursor = cursor.parent;
+                }
+
+                if (ContentParent == null)
+                {
+                    var layout = clonedScreenGo.GetComponentInChildren<VerticalLayoutGroup>(true);
+                    if (layout != null)
+                        ContentParent = layout.transform;
+                }
+
+                if (ContentParent == null)
+                    Plugin.LogWarning("No JLOR settings content layout found; the auto-update row will be unavailable.");
+            }
+            catch (Exception ex)
+            {
+                Plugin.LogError($"JLORSettingsUIScreen.CaptureContentRoot failed: {ex}");
+            }
+        }
 
         public override void Initialize()
         {
@@ -64,6 +106,7 @@ namespace JLOR.UI
             {
                 base.OnShowStart();
                 Plugin.LogInfo("JLORSettingsUIScreen.OnShowStart called.");
+                JLORAutoUpdateRow.Ensure(this);
             }
             catch (Exception ex)
             {
