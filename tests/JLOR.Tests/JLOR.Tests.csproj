@@ -22,6 +22,8 @@
        This list grows in the next two tasks, as each file is created. -->
   <ItemGroup>
     <Compile Include="..\..\src\Update\ReleaseNaming.cs" Link="src\ReleaseNaming.cs" />
+    <Compile Include="..\..\src\Update\GitHubRelease.cs" Link="src\GitHubRelease.cs" />
+    <Compile Include="..\..\src\Update\ReleaseSelector.cs" Link="src\ReleaseSelector.cs" />
   </ItemGroup>
 
 </Project>
