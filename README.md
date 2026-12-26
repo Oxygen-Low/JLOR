@@ -12,7 +12,7 @@ This ENTIRE mod is unofficial. All the mod's code is under Unlicense.
 
 
 
-AI is used for most, if not all code since I don't really know much about Unity. I primarily use two LLMs for coding things like this: Gemini 3.8 Flash, and GPT 6 Astra.
+AI is used for most, if not all code since I don't really know much about Unity. I primarily use three LLMs for coding things like this: DeepSeek V4.1 Flash 1214, Opus 5.6 and GPT 6.3 Astra.
 
 
 
