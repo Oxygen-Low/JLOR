@@ -48,6 +48,11 @@ namespace JLOR.UI
                         {
                             existingInTarget.gameObject.SetActive(true);
                         }
+                        if (targetParent is RectTransform existingParentRt)
+                        {
+                            LayoutRebuilder.ForceRebuildLayoutImmediate(existingParentRt);
+                        }
+                        SyncWithButtonStyle(mainMenu, existingInTarget.gameObject);
                         return true;
                     }
                 }
@@ -93,10 +98,15 @@ namespace JLOR.UI
                     {
                         alreadyInParent.gameObject.SetActive(true);
                     }
+                    if (targetParent is RectTransform existingParentRt)
+                    {
+                        LayoutRebuilder.ForceRebuildLayoutImmediate(existingParentRt);
+                    }
+                    SyncWithButtonStyle(mainMenu, alreadyInParent.gameObject);
                     return true;
                 }
 
-                Plugin.LogInfo("Injecting 'JLOR Loaded.' indicator into Main Menu...");
+                Plugin.LogInfo("Injecting 'JLOR Loaded' indicator into Main Menu...");
 
                 GameObject indicatorGo = new GameObject(IndicatorObjectName, typeof(RectTransform), typeof(CanvasRenderer));
                 indicatorGo.transform.SetParent(targetParent, false);
@@ -169,7 +179,7 @@ namespace JLOR.UI
                     Plugin.LogWarning("No TMP_FontAsset found for indicator!");
                 }
 
-                tmp.text = "JLOR Loaded.";
+                tmp.text = "JLOR Loaded";
                 tmp.fontSize = 20f;
                 tmp.alignment = TextAlignmentOptions.Center;
                 tmp.color = new Color(0.2f, 1f, 0.5f, 1f); // Bright emerald green
@@ -181,15 +191,20 @@ namespace JLOR.UI
 
                 indicatorGo.SetActive(true);
 
-                // Match font, size, style and row height of the real menu buttons
-                SyncWithButtonStyle(mainMenu, indicatorGo);
-
                 if (targetParent is RectTransform parentRt)
                 {
                     LayoutRebuilder.ForceRebuildLayoutImmediate(parentRt);
                 }
 
-                Plugin.LogInfo("'JLOR Loaded.' indicator successfully created and laid out!");
+                // Match font, size, style and row height of the real menu buttons
+                SyncWithButtonStyle(mainMenu, indicatorGo);
+
+                if (targetParent is RectTransform parentRtAfter)
+                {
+                    LayoutRebuilder.ForceRebuildLayoutImmediate(parentRtAfter);
+                }
+
+                Plugin.LogInfo("'JLOR Loaded' indicator successfully created and laid out!");
                 return true;
             }
             catch (Exception ex)
