@@ -136,11 +136,14 @@
 
   <PropertyGroup>
     <PluginDir>D:\SteamLibrary\steamapps\common\Jumplight Odyssey\BepInEx\plugins</PluginDir>
+    <!-- Off by default: the auto-updater is responsible for installing new builds into the game.
+         Pass -p:DeployToPlugins=true only for an explicit local test deploy. -->
+    <DeployToPlugins Condition="'$(DeployToPlugins)' == ''">false</DeployToPlugins>
   </PropertyGroup>
 
   <!-- BepInEx loads every DLL in plugins/. A stale versioned DLL plus the new one would be a
        duplicate plugin GUID, so clear old copies before installing the fresh build. -->
-  <Target Name="RemoveStalePluginCopies" BeforeTargets="CopyToPlugins" Condition="Exists('$(PluginDir)')">
+  <Target Name="RemoveStalePluginCopies" BeforeTargets="CopyToPlugins" Condition="'$(DeployToPlugins)' == 'true' And Exists('$(PluginDir)')">
     <ItemGroup>
       <StalePluginFiles Include="$(PluginDir)\JumplightOdysseyRecontinued*.dll" />
       <StalePluginFiles Include="$(PluginDir)\JumplightOdysseyRecontinued*.pdb" />
@@ -148,7 +151,7 @@
     <Delete Files="@(StalePluginFiles)" ContinueOnError="true" />
   </Target>
 
-  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="Exists('$(PluginDir)')">
+  <Target Name="CopyToPlugins" AfterTargets="Build" Condition="'$(DeployToPlugins)' == 'true' And Exists('$(PluginDir)')">
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginDir)" />
     <Copy SourceFiles="$(TargetDir)$(TargetName).pdb" DestinationFolder="$(PluginDir)"
           Condition="Exists('$(TargetDir)$(TargetName).pdb')" />

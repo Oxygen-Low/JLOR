@@ -9,7 +9,10 @@ Odyssey*. Output is a single DLL loaded from `BepInEx/plugins`.
 
 - Source: `src/` (`Plugin.cs` entry point, `Patches/`, `UI/`, `Update/`)
 - Game reference assemblies: `refs/` — **git-ignored, never commit them**
-- Build copies the DLL into `D:\SteamLibrary\steamapps\common\Jumplight Odyssey\BepInEx\plugins`
+- Build does **not** deploy to the game. The auto-updater installs new releases into
+  `D:\SteamLibrary\steamapps\common\Jumplight Odyssey\BepInEx\plugins`. Never copy a locally built
+  DLL there as part of an agent task or release; pass `-p:DeployToPlugins=true` only when the user
+  explicitly asks for a local test deploy.
 - No CI: the game assemblies are not in the repo, so releases are built locally
 
 ## MANDATORY: bump the version for every shipped change
@@ -36,7 +39,8 @@ Odyssey*. Output is a single DLL loaded from `BepInEx/plugins`.
 5. `gh release create v<N> "bin/Release/netstandard2.0/JumplightOdysseyRecontinuedv<N>.dll" --title "JLOR v<N>"`
 6. The release must have exactly one asset, named `JumplightOdysseyRecontinuedv<N>.dll`.
    Do not upload a `.json`/`.txt` version file, a `.pdb`, or a `.zip`.
-7. Old DLLs in `BepInEx/plugins` are removed automatically by the build and by the installer.
+7. Do not copy the built DLL into `BepInEx/plugins`; leave deployment to the auto-updater. The
+   installer removes old DLLs in `BepInEx/plugins` when applying an update.
 
 ## Auto-update invariants (do not break these)
 
