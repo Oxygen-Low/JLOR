@@ -27,6 +27,7 @@
     <Compile Include="..\..\src\Update\GamePathResolver.cs" Link="src\GamePathResolver.cs" />
     <Compile Include="..\..\src\Update\InstallerScript.cs" Link="src\InstallerScript.cs" />
     <Compile Include="..\..\src\Update\UpdateFiles.cs" Link="src\UpdateFiles.cs" />
+    <Compile Include="..\..\src\Update\UpdateMessages.cs" Link="src\UpdateMessages.cs" />
   </ItemGroup>
 
 </Project>

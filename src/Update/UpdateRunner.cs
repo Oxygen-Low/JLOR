@@ -72,7 +72,7 @@ namespace JLOR.Update
 
             _checkStarted = true;
             Plugin.LogInfo($"Checking GitHub for a newer JLOR build (running v{BuildInfo.Version})...");
-            UpdateStatusOverlay.Show("Getting latest JLOR version.");
+            UpdateStatusOverlay.Show(UpdateMessages.Checking);
 
             string? body = null;
             string error = "unknown error";
@@ -164,7 +164,7 @@ namespace JLOR.Update
             string stagedFilePath = Path.Combine(stagingDirectory, targetFileName);
 
             Plugin.LogInfo($"Downloading JLOR v{remoteVersion} from {asset.browser_download_url}");
-            UpdateStatusOverlay.Show("Updating JLOR.");
+            UpdateStatusOverlay.Show(UpdateMessages.Downloading);
 
             string? prepareError = null;
             try
@@ -211,8 +211,15 @@ namespace JLOR.Update
             }
 
             Plugin.LogInfo($"JLOR v{remoteVersion} downloaded; installer started. Restarting the game.");
-            UpdateStatusOverlay.Show("Updating JLOR. Restarting...");
-            yield return new WaitForSecondsRealtime(1.5f);
+
+            // The game closes itself for the DLL swap. Without a visible countdown that looks
+            // like a crash, so show exactly what is happening and for how much longer.
+            for (int secondsLeft = 3; secondsLeft > 0; secondsLeft--)
+            {
+                UpdateStatusOverlay.Show(UpdateMessages.PreparingToRestart(remoteVersion, BuildInfo.Version, secondsLeft));
+                yield return new WaitForSecondsRealtime(1f);
+            }
+
             Application.Quit();
         }
 

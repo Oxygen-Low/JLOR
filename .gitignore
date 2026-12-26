@@ -1,1 +1,49 @@
-/refs
+## Build and Binary Output
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+## Game References and Decompiled Source
+refs/
+/refs/
+
+## Visual Studio / Rider / OmniSharp / VS Code
+.vs/
+.idea/
+*.user
+*.userosv
+*.suo
+*.userprefs
+*.sln.docstates
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.ionide/
+
+## NuGet
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+packages/
+
+## OS and Environment Files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+[Dd]esktop.ini
+*.tmp
+*.log
+
+## BepInEx and Local Test Copies
+BepInEx/
+doorstop_config.ini
+winhttp.dll
+
+## Local Agent Planning Artifacts
+.hermes/
