@@ -52,7 +52,7 @@ namespace JLOR.Update
             }
         }
 
-        private static string ResolveGameExecutable()
+        public static string ResolveGameExecutable()
         {
             try
             {

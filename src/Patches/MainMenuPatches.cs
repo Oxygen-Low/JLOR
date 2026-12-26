@@ -69,7 +69,8 @@ namespace JLOR.Patches
         private static void MainMenuState_OnEnter(LBYMainMenuState __instance)
         {
             Plugin.LogInfo("LBYMainMenuState.OnEnter called!");
-            JLOR.Update.UpdateRunner.OnMainMenuEntered();
+            if (!JLOR.Setup.BepInExSetupPrompt.HandleMainMenuEntered())
+                JLOR.Update.UpdateRunner.OnMainMenuEntered();
             ScanMainMenu();
         }
 

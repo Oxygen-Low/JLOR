@@ -74,6 +74,7 @@ namespace JLOR
             UpdateSettings.Initialize(Config);
             LogInfo($"Auto-update is {(UpdateSettings.Enabled ? "enabled" : "disabled")} (config: Updates/AutoUpdate).");
             UpdateRunner.Spawn();
+            JLOR.Setup.BepInExSetupPrompt.Initialize();
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)

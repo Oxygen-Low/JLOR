@@ -18,8 +18,7 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- Pure update logic only. No UnityEngine references allowed in these files.
-       This list grows in the next two tasks, as each file is created. -->
+  <!-- Pure update/setup logic only. No UnityEngine references allowed in these files. -->
   <ItemGroup>
     <Compile Include="..\..\src\Update\ReleaseNaming.cs" Link="src\ReleaseNaming.cs" />
     <Compile Include="..\..\src\Update\GitHubRelease.cs" Link="src\GitHubRelease.cs" />
@@ -28,6 +27,9 @@
     <Compile Include="..\..\src\Update\InstallerScript.cs" Link="src\InstallerScript.cs" />
     <Compile Include="..\..\src\Update\UpdateFiles.cs" Link="src\UpdateFiles.cs" />
     <Compile Include="..\..\src\Update\UpdateMessages.cs" Link="src\UpdateMessages.cs" />
+    <Compile Include="..\..\src\Setup\BepInExConfigFile.cs" Link="src\BepInExConfigFile.cs" />
+    <Compile Include="..\..\src\Setup\RelaunchScript.cs" Link="src\RelaunchScript.cs" />
+    <Compile Include="..\..\src\Setup\SetupMessages.cs" Link="src\SetupMessages.cs" />
   </ItemGroup>
 
 </Project>

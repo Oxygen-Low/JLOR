@@ -78,7 +78,7 @@ Then run the game once and close it.
 
 
 
-(Recommended) Open BepInEx\\config\\BepInEx.cfg and set HideManagerGameObject = true. Jumplight Odyssey destroys the BepInEx manager object during startup.
+JLOR checks this on launch and shows a prompt on the main menu if the setting is off, with a button to enable it and relaunch the game. You can also set it yourself: open BepInEx\\config\\BepInEx.cfg and set HideManagerGameObject = true. Jumplight Odyssey destroys the BepInEx manager object during startup.
 
 
 Place the versioned mod DLL (for example `JumplightOdysseyRecontinuedv3.dll`) in BepInEx\\plugins.
