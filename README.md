@@ -16,7 +16,7 @@ AI is used for most, if not all code since I don't really know much about Unity.
 
 
 
-\# Features
+# Features
 
 This mod was created since the Jumplight Odyssey developers abandoned the game (or temporarily halted development on the game), the game was left in a state with hundreds of bugs, almost unplayable for those who didn't want to lose a lot of progress or reload the game every 5 minutes.
 
@@ -50,7 +50,7 @@ Low hygiene visual effects (stink flies / odour lines) persisting indefinitely o
 
 
 
-\## Compatibility with existing saves
+## Compatibility with existing saves
 
 This mod is likely compatible with most existing saves, though I suggest you back everything up if you're planning to use an existing save.
 
@@ -60,7 +60,7 @@ Do not report bugs if you are using a save that wasn't created with the mod.
 
 
 
-\# Installation
+# Installation
 
 Bepinex is a dependency, download it from:
 
@@ -81,10 +81,9 @@ Then run the game once and close it.
 (Recommended) Open BepInEx\\config\\BepInEx.cfg and set HideManagerGameObject = true. Jumplight Odyssey destroys the BepInEx manager object during startup.
 
 
-
 Place the versioned mod DLL (for example `JumplightOdysseyRecontinuedv3.dll`) in BepInEx\\plugins.
 
 
 
-JLOR checks GitHub for a newer build every time the game starts. When one is found it downloads the new DLL, replaces the old one and restarts the game. Turn this off in Settings -> JLOR -> "Automatic updates", or set `AutoUpdate = false` in `BepInEx\\config\\com.jlor.jumplightodysseyrecontinued.cfg`.
+JLOR checks GitHub for a newer build every time the game starts. When one is found it downloads the new DLL, replaces the old one and restarts the game. Turn this off in Settings -> JLOR -> "Automatic updates".
 
