@@ -65,8 +65,7 @@ Do not report bugs if you are using a save that wasn't created with the mod.
 Bepinex is a dependency, download it from:
 
 
-
-https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.5/BepInEx\_win\_x64\_5.4.23.5.zip
+[https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6](https://github.com/BepInEx/BepInEx/releases/tag/v5.4.23.6)
 
 
 
