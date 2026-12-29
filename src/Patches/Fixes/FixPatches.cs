@@ -20,6 +20,7 @@ namespace JLOR.Patches.Fixes
             typeof(HaulOrderPatch),
             typeof(HaulPromotionPatch),
             typeof(StuckJobPatch),
+            typeof(AudioEmitterPatch),
             typeof(AudioStackPatch),
         };
 
