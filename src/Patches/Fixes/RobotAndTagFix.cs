@@ -10,15 +10,16 @@ namespace JLOR.Patches.Fixes;
 [HarmonyPatch(typeof(WorkManager), "CheckPerCharacterPreconditionsForSpecificTask")]
 internal static class RobotChessPatch
 {
+    private static readonly NameMatch Chess = new("PlayChess");
+
     private static bool Prefix(ITask task, CharacterHandle character, ref bool __result)
     {
         var behaviour = task?.CharacterBehaviour;
-        if (behaviour == null || !behaviour.name.Contains("PlayChess"))
+        if (behaviour == null || !Chess.Matches(behaviour))
         {
             return true;
         }
-        var division = character?.DivisionConfig;
-        if (division == null || !division.name.Contains("Robot"))
+        if (!Robots.Is(character))
         {
             return true;
         }

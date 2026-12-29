@@ -6,10 +6,12 @@ namespace JLOR.Patches.Fixes;
 
 internal static class Robots
 {
+    private static readonly NameMatch Robot = new("Robot");
+
     public static bool Is(CharacterHandle character)
     {
         var division = character?.DivisionConfig;
-        return division != null && division.name.Contains("Robot");
+        return division != null && Robot.Matches(division);
     }
 }
 
@@ -18,6 +20,8 @@ internal static class Robots
 [HarmonyPatch(typeof(CharacterNeeds), nameof(CharacterNeeds.SetNeed))]
 internal static class RobotMoralePatch
 {
+    private static readonly NameMatch Battery = new("Battery");
+
     private static void Prefix(CharacterNeeds __instance, int index, ref float value, CharacterHandle ____characterHandle)
     {
         if (!Robots.Is(____characterHandle))
@@ -25,7 +29,7 @@ internal static class RobotMoralePatch
             return;
         }
         var config = __instance.GetNeedConfigByIndex(index);
-        if (config != null && !config.name.Contains("Battery"))
+        if (config != null && !Battery.Matches(config))
         {
             value = config.MaxValue;
         }
@@ -36,8 +40,10 @@ internal static class RobotMoralePatch
 [HarmonyPatch(typeof(CharacterTags), nameof(CharacterTags.AddTag), typeof(CharacterTagConfig), typeof(bool))]
 internal static class RobotDespairPatch
 {
+    private static readonly NameMatch Despair = new("Despair");
+
     private static bool Prefix(CharacterTagConfig tagConfig, CharacterHandle ____characterHandle)
     {
-        return tagConfig == null || !tagConfig.name.Contains("Despair") || !Robots.Is(____characterHandle);
+        return tagConfig == null || !Despair.Matches(tagConfig) || !Robots.Is(____characterHandle);
     }
 }
