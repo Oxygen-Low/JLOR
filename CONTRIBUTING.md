@@ -1,1 +1,1 @@
-Report bugs found in the game via issues so they can be fixed before the mod releases!
+Report bugs, also accepting code contributions via pull requests.
