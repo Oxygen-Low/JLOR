@@ -50,6 +50,9 @@ Low hygiene visual effects (stink flies / odour lines) persisting indefinitely o
 
 
 
+New Game and Load Game doing nothing after the update check lost its host object during startup
+
+
 ## Compatibility with existing saves
 
 This mod is likely compatible with most existing saves, though I suggest you back everything up if you're planning to use an existing save.

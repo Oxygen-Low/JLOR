@@ -69,8 +69,17 @@ namespace JLOR.Patches
         private static void MainMenuState_OnEnter(LBYMainMenuState __instance)
         {
             Plugin.LogInfo("LBYMainMenuState.OnEnter called!");
-            if (!JLOR.Setup.BepInExSetupPrompt.HandleMainMenuEntered())
-                JLOR.Update.UpdateRunner.OnMainMenuEntered();
+            try
+            {
+                if (!JLOR.Setup.BepInExSetupPrompt.HandleMainMenuEntered())
+                    JLOR.Update.UpdateRunner.OnMainMenuEntered();
+            }
+            catch (Exception ex)
+            {
+                // An exception here aborts the game's state transition into the main menu,
+                // after which neither New Game nor Load Game can start.
+                Plugin.LogError($"Main menu startup checks failed: {ex}");
+            }
             ScanMainMenu();
         }
 

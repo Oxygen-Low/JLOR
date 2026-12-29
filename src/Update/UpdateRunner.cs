@@ -36,7 +36,10 @@ namespace JLOR.Update
 
         public static void OnMainMenuEntered()
         {
-            Instance?.HandleMainMenuEntered();
+            // The game can destroy the host during startup. "?." skips Unity's null check and would
+            // call StartCoroutine on the dead object, so compare with == (Spawn does) and respawn.
+            Spawn();
+            Instance!.HandleMainMenuEntered();
         }
 
         private void Start()
