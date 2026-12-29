@@ -50,6 +50,8 @@ Low hygiene visual effects (stink flies / odour lines) persisting indefinitely o
 
 
 
+Action messages staying on screen forever after a view change
+
 New Game and Load Game doing nothing after the update check lost its host object during startup
 
 
