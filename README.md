@@ -62,6 +62,8 @@ Modular tags that could not be stopped, a tech requirement error, health group m
 
 New Game and Load Game doing nothing after the update check lost its host object during startup
 
+Identical machines stacking their sound loops into a wall of noise (only the two nearest per type stay audible, configurable)
+
 
 ## Compatibility with existing saves
 
