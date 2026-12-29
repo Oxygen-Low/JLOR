@@ -32,6 +32,7 @@ namespace JLOR.Patches
             SettingsPatches.ApplyPatches(harmony);
             StatusVFXPatches.ApplyPatches(harmony);
             StuckMessagePatches.ApplyPatches(harmony);
+            JLOR.Patches.Fixes.FixPatches.ApplyPatches(harmony);
         }
 
         private static void PatchMethod(Harmony harmony, Type targetType, string methodName, string? prefix = null, string? postfix = null)

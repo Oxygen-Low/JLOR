@@ -28,6 +28,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>refs\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.Models">
+      <HintPath>refs\LoG.Core.Models.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.Foundation">
+      <HintPath>refs\LoG.Core.Foundation.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="LoG.Core.Collections">
+      <HintPath>refs\LoG.Core.Collections.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine">
       <HintPath>refs\UnityEngine.dll</HintPath>
       <Private>false</Private>
