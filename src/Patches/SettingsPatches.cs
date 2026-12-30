@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Doozy.Runtime.UIManager.Components;
 using HarmonyLib;
@@ -81,9 +82,8 @@ namespace JLOR.Patches
         {
             try
             {
-                // Deliberately only patch OnShowStart. Do NOT hook Initialize: at that point the
-                // game is still injecting the settings view hierarchy, so a clone created there
-                // receives null dependencies and can wedge the whole UIScreenStack.
+                // Create the JLOR tab at OnShowStart. During Initialize the game is still
+                // injecting the view hierarchy, so a clone can stall the UIScreenStack.
                 var onShowStart = AccessTools.Method(typeof(SettingsUIScreen), "OnShowStart");
                 if (onShowStart != null)
                 {
@@ -94,10 +94,66 @@ namespace JLOR.Patches
                 {
                     Plugin.LogWarning("SettingsUIScreen.OnShowStart not found; JLOR settings tab will not be added.");
                 }
+
+                var confirm = new HarmonyMethod(typeof(SettingsPatches), nameof(ConfirmBeforeSaveOrExit));
+                foreach (string method in new[] { "SavePressed", "ExitToMainMenuPressed", "ExitToDesktopPressed" })
+                    harmony.Patch(AccessTools.DeclaredMethod(typeof(InGameSettingsUIScreen), method), prefix: confirm);
+                harmony.Patch(AccessTools.DeclaredMethod(typeof(PauseMenuUIController), "OnHideStart"),
+                    postfix: new HarmonyMethod(typeof(SettingsPatches), nameof(OnPauseClosed)));
             }
             catch (Exception ex)
             {
                 Plugin.LogError($"Failed to patch SettingsUIScreen: {ex}");
+            }
+        }
+
+        private static IEnumerable<UIScreenCamera> PendingScreens(SettingsUIScreen parent)
+        {
+            if (SubScreensField?.GetValue(parent) is not List<UIScreenCamera> screens)
+                yield break;
+
+            foreach (var screen in screens)
+            {
+                if ((screen is DisplaySettingsUIScreen display && DisplayCalibrationPatches.HasChanges(display)) ||
+                    (screen is AudioSettingsUIScreen audio && AudioSettingsPatches.HasChanges(audio)))
+                    yield return screen;
+            }
+        }
+
+        // Loading another run can close the pause menu without going through Resume.
+        private static void OnPauseClosed(PauseMenuUIController __instance)
+        {
+            try
+            {
+                var parent = (InGameSettingsUIScreen)AccessTools.Property(typeof(PauseMenuUIController), "_pauseScreen")
+                    .GetValue(__instance);
+                if (parent == null)
+                    return;
+                foreach (var screen in PendingScreens(parent))
+                    screen.ResetTemporaryData();
+            }
+            catch (Exception ex)
+            {
+                Plugin.LogWarning($"Could not clear pending settings when leaving pause: {ex.Message}");
+            }
+        }
+
+        // Use the same settings confirmation as Resume before saving or exiting.
+        private static bool ConfirmBeforeSaveOrExit(InGameSettingsUIScreen __instance, MethodBase __originalMethod)
+        {
+            try
+            {
+                if (!PendingScreens(__instance).Any())
+                    return true;
+
+                var proceed = (Action)((MethodInfo)__originalMethod).CreateDelegate(typeof(Action), __instance);
+                var prompt = AccessTools.Method(typeof(SettingsUIScreen), "CheckIfConfirmSettingsNeeded");
+                return !(bool)prompt.Invoke(__instance, new object[] { proceed, proceed });
+            }
+            catch (Exception ex)
+            {
+                Plugin.LogWarning($"Could not check for pending settings: {ex.Message}");
+                return true;
             }
         }
 

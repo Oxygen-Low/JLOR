@@ -34,6 +34,10 @@ The game asks you to confirm a resolution change if it can match your Windows de
 
 You can fine-tune the result in Display before choosing **Save** or **Revert**. JLOR leaves your display mode, film grain and chromatic aberration unchanged.
 
+## Music during fast-forward
+
+Music keeps playing when you speed up the game. To restore the original behavior, turn on **Settings → Audio → Stop Music When Sped Up** and choose **Save**.
+
 ## Performance in v9
 
 JLOR enables the simulation, rendering, save preview and interface fixes by default. Three optional settings trade visual detail for frame time. They start disabled, along with performance logging.

@@ -32,6 +32,7 @@ namespace JLOR.Patches
             CrewManifestPatches.ApplyPatches(harmony);
             SaveDiskSpacePatches.ApplyPatches(harmony);
             SettingsPatches.ApplyPatches(harmony);
+            Install(AudioSettingsPatches.ApplyPatches);
             DisplayCalibrationPatches.ApplyPatches(harmony);
             StatusVFXPatches.ApplyPatches(harmony);
             StuckMessagePatches.ApplyPatches(harmony);
