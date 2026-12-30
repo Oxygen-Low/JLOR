@@ -28,6 +28,7 @@ namespace JLOR.Patches
             NavigationPatches.ApplyPatches(harmony);
             SimulationPatches.ApplyPatches(harmony);
             CrewAndShiftPatches.ApplyPatches(harmony);
+            CrewManifestPatches.ApplyPatches(harmony);
             SaveDiskSpacePatches.ApplyPatches(harmony);
             SettingsPatches.ApplyPatches(harmony);
             DisplayCalibrationPatches.ApplyPatches(harmony);
