@@ -1,6 +1,5 @@
 #nullable disable
 using System.Collections.Generic;
-using System.Linq;
 using HarmonyLib;
 using LoG.LBY.Game;
 using UnityEngine;
@@ -24,49 +23,6 @@ internal static class TechRequirementNoRoomPatch
         techRequirementsFulfilled = true;
         techRequirement = null;
         return false;
-    }
-}
-
-// "Implement health group merging": the game never finished this. Move every member of the
-// other group into this one and keep the total current health unchanged.
-[HarmonyPatch(typeof(PlaceableHealth), "GroupWith")]
-internal static class HealthGroupMergePatch
-{
-    private static readonly AccessTools.FieldRef<PlaceableHealth, PlaceableHealthGroup> Group =
-        AccessTools.FieldRefAccess<PlaceableHealth, PlaceableHealthGroup>("_healthGroup");
-
-    private static void Prefix(PlaceableHealth __instance, PlaceableHealth other)
-    {
-        if (other == null
-            || !__instance.IsHealthGroupingAllowedInCurrentState
-            || !other.IsHealthGroupingAllowedInCurrentState)
-        {
-            return;
-        }
-
-        PlaceableHealthGroup target = Group(__instance);
-        PlaceableHealthGroup source = Group(other);
-        if (target == null || source == null || target == source)
-        {
-            return;
-        }
-
-        List<PlaceableHealth> members = Object.FindObjectsOfType<Placeable>(true)
-            .Select(placeable => placeable.Health)
-            .Where(health => health != null && Group(health) == source)
-            .ToList();
-
-        float totalHealth = target.CurrentHealth + source.CurrentHealth;
-        var remove = AccessTools.Method(typeof(PlaceableHealth), "RemoveFromHealthGroup");
-
-        foreach (PlaceableHealth member in members)
-        {
-            remove.Invoke(member, new object[] { true });
-            target.Add(member);
-            Group(member) = target;
-        }
-
-        target.RegisterHealthEvent(new HealthEvent(totalHealth - target.CurrentHealth, null, false));
     }
 }
 

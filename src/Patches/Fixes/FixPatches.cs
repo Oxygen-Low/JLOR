@@ -8,20 +8,11 @@ namespace JLOR.Patches.Fixes
         private static readonly Type[] Patches =
         {
             typeof(TechRequirementNoRoomPatch),
-            typeof(HealthGroupMergePatch),
             typeof(SpacecraftBayWarningPatch),
             typeof(HangarBayWarningPatch),
             typeof(RobotChessPatch),
-            typeof(DuplicateModularTagPatch),
-            typeof(RobotMoralePatch),
-            typeof(RobotDespairPatch),
-            typeof(KitchenHaulingPatch),
             typeof(HaulAgeResetPatch),
             typeof(HaulOrderPatch),
-            typeof(HaulPromotionPatch),
-            typeof(StuckJobPatch),
-            typeof(AudioEmitterPatch),
-            typeof(AudioStackPatch),
         };
 
         public static void ApplyPatches(Harmony harmony)

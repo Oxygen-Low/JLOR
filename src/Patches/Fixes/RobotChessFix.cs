@@ -1,5 +1,4 @@
 #nullable disable
-using System.Threading;
 using HarmonyLib;
 using LoG.LBY.Game;
 
@@ -25,20 +24,5 @@ internal static class RobotChessPatch
         }
         __result = false;
         return false;
-    }
-}
-
-// A tag added twice (e.g. underwear) started a second task whose cancel token was
-// never stored, so it could not be stopped. Cancel the old one first.
-[HarmonyPatch(typeof(Tag_ModularTask), "StartModularTask")]
-internal static class DuplicateModularTagPatch
-{
-    private static void Prefix(Tag_ModularTask __instance, CharacterHandle character)
-    {
-        if (character.Tags.GetCustomTagData(__instance.Guid) is CancellationTokenSource running)
-        {
-            running.Cancel();
-            character.Tags.TryRemoveCustomTagData(__instance.Guid);
-        }
     }
 }

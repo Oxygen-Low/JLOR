@@ -32,14 +32,6 @@
       <HintPath>refs\UnityEngine.AnimationModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="AK.Wwise.Unity.API">
-      <HintPath>refs\AK.Wwise.Unity.API.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
-    <Reference Include="AK.Wwise.Unity.MonoBehaviour">
-      <HintPath>refs\AK.Wwise.Unity.MonoBehaviour.dll</HintPath>
-      <Private>false</Private>
-    </Reference>
     <Reference Include="LoG.Core.Models">
       <HintPath>refs\LoG.Core.Models.dll</HintPath>
       <Private>false</Private>

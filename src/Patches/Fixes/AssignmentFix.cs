@@ -45,21 +45,3 @@ internal static class HaulOrderPatch
         }
     }
 }
-
-// A haul that has waited too long also qualifies for the higher cross-deck tier.
-// It stays in its own tier as well, so no running haul gets interrupted.
-[HarmonyPatch(typeof(HaulingInScopeGenericTaskPrecondition), nameof(HaulingInScopeGenericTaskPrecondition.Qualify))]
-internal static class HaulPromotionPatch
-{
-    private static void Postfix(ITask task, bool ____invert, HaulScopeCheck ____scope, ref bool __result)
-    {
-        if (__result || !____invert || ____scope != HaulScopeCheck.Deck || Tuning.HaulMaxWait <= 0f)
-        {
-            return;
-        }
-        if (task is ResourceAllotmentDistributionTask haul && Time.time - HaulAge.Since(haul) > Tuning.HaulMaxWait)
-        {
-            __result = true;
-        }
-    }
-}

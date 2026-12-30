@@ -56,7 +56,6 @@ namespace JLOR
 
             try
             {
-                JLOR.Patches.Fixes.Tuning.Bind(Config);
                 _harmony = new Harmony(PLUGIN_GUID);
                 PatchManager.ApplyPatches(_harmony);
                 LogInfo("All Harmony patches registered successfully.");

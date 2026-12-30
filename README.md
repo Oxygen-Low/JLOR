@@ -52,17 +52,13 @@ Low hygiene visual effects (stink flies / odour lines) persisting indefinitely o
 
 Action messages staying on screen forever after a view change
 
-Kitchens not being supplied, and same-deck hauls waiting forever
+Hauling tasks of equal priority being selected without regard to waiting time
 
-Robots getting morale/social needs, despair and endless chess attempts
+Robots repeatedly trying to play chess
 
-Jobs that never end and leave crew idle
-
-Modular tags that could not be stopped, a tech requirement error, health group merging, bay animation warnings
+A tech requirement error and misleading bay animation warnings
 
 New Game and Load Game doing nothing after the update check lost its host object during startup
-
-Identical machines stacking their sound loops into a wall of noise (only the two nearest per type stay audible, configurable)
 
 
 ## Compatibility with existing saves
