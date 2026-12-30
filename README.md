@@ -24,43 +24,6 @@ This mod was created since the Jumplight Odyssey developers abandoned the game (
 
 This mod is aimed at fixing bugs the developers didn't fix, improving core game features, and potentially adding more content or balance changes. Multiplayer is one of the main features that are planned, after a majority of the bugs have been fixed.
 
-
-
-The primary bugs I found and have (or will be) fixed are:
-
-
-
-The topbar almost always displaying inaccurate/false information
-
-
-
-AI not attempting to consume food while starving
-
-
-
-Game crashes/freezes during saving due to thumbnail screenshot DirectX RenderTexture exhaustion and unhandled camera state errors
-
-
-
-Game crash (IndexOutOfRangeException) when assigning or reassigning crew members in the mission assignment screen
-
-
-
-Low hygiene visual effects (stink flies / odour lines) persisting indefinitely on crew members after hygiene is restored or showering
-
-
-
-Action messages staying on screen forever after a view change
-
-Hauling tasks of equal priority being selected without regard to waiting time
-
-Robots repeatedly trying to play chess
-
-A tech requirement error and misleading bay animation warnings
-
-New Game and Load Game doing nothing after the update check lost its host object during startup
-
-
 ## Compatibility with existing saves
 
 This mod is likely compatible with most existing saves, though I suggest you back everything up if you're planning to use an existing save.
