@@ -24,6 +24,16 @@ This mod was created since the Jumplight Odyssey developers abandoned the game (
 
 This mod is aimed at fixing bugs the developers didn't fix, improving core game features, and potentially adding more content or balance changes. Multiplayer is one of the main features that are planned, after a majority of the bugs have been fixed.
 
+## Automatic graphics calibration
+
+Open **Settings → Display** from the main menu or pause menu. Select **Auto-Calibrate Graphics** beside Display Mode. Move the slider to **Performance**, **Balanced** (the default) or **Quality**, then select **Apply**. You can also click a label to select it. **Cancel** leaves your settings unchanged.
+
+JLOR estimates suitable settings from your hardware and the monitor running the game. It does not run a benchmark.
+
+The game asks you to confirm a resolution change if it can match your Windows desktop. If the desktop size would put a window offscreen or is unavailable, calibration uses your current game resolution. JLOR may lower the internal resolution and use FSR to improve performance.
+
+You can fine-tune the result in Display before choosing **Save** or **Revert**. JLOR leaves your display mode, film grain and chromatic aberration unchanged.
+
 ## Compatibility with existing saves
 
 This mod is likely compatible with most existing saves, though I suggest you back everything up if you're planning to use an existing save.

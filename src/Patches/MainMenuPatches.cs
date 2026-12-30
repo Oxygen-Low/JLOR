@@ -30,6 +30,7 @@ namespace JLOR.Patches
             CrewAndShiftPatches.ApplyPatches(harmony);
             SaveDiskSpacePatches.ApplyPatches(harmony);
             SettingsPatches.ApplyPatches(harmony);
+            DisplayCalibrationPatches.ApplyPatches(harmony);
             StatusVFXPatches.ApplyPatches(harmony);
             StuckMessagePatches.ApplyPatches(harmony);
             JLOR.Patches.Fixes.FixPatches.ApplyPatches(harmony);

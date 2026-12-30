@@ -18,8 +18,9 @@
     </PackageReference>
   </ItemGroup>
 
-  <!-- Pure update/setup logic only. No UnityEngine references allowed in these files. -->
+  <!-- Test pure logic without UnityEngine or game references. -->
   <ItemGroup>
+    <Compile Include="..\..\src\Calibration\GraphicsCalibration.cs" Link="src\GraphicsCalibration.cs" />
     <Compile Include="..\..\src\Update\ReleaseNaming.cs" Link="src\ReleaseNaming.cs" />
     <Compile Include="..\..\src\Update\GitHubRelease.cs" Link="src\GitHubRelease.cs" />
     <Compile Include="..\..\src\Update\ReleaseSelector.cs" Link="src\ReleaseSelector.cs" />
