@@ -18,6 +18,8 @@
     <Compile Remove="refs\**" />
     <Compile Remove="tests\**" />
     <None Remove="refs\**" />
+    <!-- MSBuild searches None items before HintPath. Keep test binaries out of game references. -->
+    <None Remove="tests\**" />
     <!-- Read back at runtime by JLOR.Update.BuildInfo. -->
     <AssemblyMetadata Include="JlorVersion" Value="$(JlorVersion)" />
   </ItemGroup>
@@ -68,8 +70,8 @@
       <HintPath>refs\UnityEngine.UnityWebRequestModule.dll</HintPath>
       <Private>false</Private>
     </Reference>
-    <Reference Include="UnityEngine.JSONSerializeModule">
-      <HintPath>refs\UnityEngine.JSONSerializeModule.dll</HintPath>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>refs\Newtonsoft.Json.dll</HintPath>
       <Private>false</Private>
     </Reference>
     <Reference Include="UnityEngine.TextRenderingModule">

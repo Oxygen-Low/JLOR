@@ -97,31 +97,34 @@ namespace JLOR.Update
                 }
             }
 
-            if (body == null)
+            GitHubRelease[]? releases = null;
+            if (body != null)
+            {
+                try
+                {
+                    releases = GitHubReleaseFeed.Parse(body);
+                }
+                catch (Exception ex)
+                {
+                    error = $"could not read the GitHub release feed: {ex.Message}";
+                }
+            }
+
+            if (releases == null)
             {
                 Plugin.LogWarning($"JLOR update check failed ({error}). Continuing without updating.");
                 _checkFinished = true;
-                yield return new WaitForSecondsRealtime(2f);
+                UpdateStatusOverlay.Show("Could not check for JLOR updates. See BepInEx/LogOutput.log.");
+                yield return new WaitForSecondsRealtime(5f);
                 if (!_installStarted)
                     UpdateStatusOverlay.Hide();
                 yield break;
             }
 
-            GitHubReleaseList? releases = null;
-            try
-            {
-                // JsonUtility cannot parse a top-level array, so wrap the payload.
-                releases = JsonUtility.FromJson<GitHubReleaseList>("{\"items\":" + body + "}");
-            }
-            catch (Exception ex)
-            {
-                Plugin.LogWarning($"JLOR update check returned unexpected JSON: {ex.Message}");
-            }
-
             _checkFinished = true;
+            Plugin.LogInfo($"Read {releases.Length} releases from GitHub.");
 
-            if (releases != null &&
-                ReleaseSelector.TryFindUpdate(releases.items, BuildInfo.Version, out var asset, out int version) &&
+            if (ReleaseSelector.TryFindUpdate(releases, BuildInfo.Version, out var asset, out int version) &&
                 asset != null)
             {
                 _pendingAsset = asset;
@@ -135,6 +138,7 @@ namespace JLOR.Update
             }
 
             Plugin.LogInfo("JLOR is up to date.");
+            UpdateStatusOverlay.Show($"JLOR v{BuildInfo.Version} is up to date.");
             yield return new WaitForSecondsRealtime(2f);
             if (!_installStarted)
                 UpdateStatusOverlay.Hide();
