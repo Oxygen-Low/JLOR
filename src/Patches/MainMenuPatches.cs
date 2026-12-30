@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using JLOR.UI;
+using JLOR.Performance;
 using LoG.LBY.Game;
 using UnityEngine;
 
@@ -35,6 +36,17 @@ namespace JLOR.Patches
             StatusVFXPatches.ApplyPatches(harmony);
             StuckMessagePatches.ApplyPatches(harmony);
             JLOR.Patches.Fixes.FixPatches.ApplyPatches(harmony);
+
+            if (PerformanceSettings.OptimizeEnvironment) Install(EnvironmentPerformancePatches.ApplyPatches);
+            if (PerformanceSettings.OptimizeCrew) Install(WorkPerformancePatches.ApplyPatches);
+            Install(GraphicsPerformancePatches.ApplyPatches);
+            if (PerformanceSettings.Monitor) Install(PerformanceRunner.InstallTimings);
+
+            void Install(Action<Harmony> register)
+            {
+                try { register(harmony); }
+                catch (Exception ex) { Plugin.LogWarning($"Could not install {register.Method.DeclaringType?.Name}: {ex}"); }
+            }
         }
 
         private static void PatchMethod(Harmony harmony, Type targetType, string methodName, string? prefix = null, string? postfix = null)

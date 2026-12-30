@@ -108,6 +108,16 @@ namespace JLOR.Patches
             _parked.Clear();
         }
 
+        // Only evict cards created by this cache. Cards added by the game while
+        // the picker is open retain their original photo and removal handlers.
+        public bool Evict(CharacterHandle character)
+        {
+            if (!_inUse.TryGetValue(character, out var card)) return false;
+            _inUse.Remove(character);
+            card.Destroy();
+            return true;
+        }
+
         public void Close(UIToggleGroup display)
         {
             // This group belongs to the outgoing picker. Disconnect both ends at

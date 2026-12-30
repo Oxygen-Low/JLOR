@@ -22,6 +22,9 @@
   <!-- Test pure logic without UnityEngine or game references. -->
   <ItemGroup>
     <Compile Include="..\..\src\Calibration\GraphicsCalibration.cs" Link="src\GraphicsCalibration.cs" />
+    <Compile Include="..\..\src\Performance\ManifestRange.cs" Link="src\ManifestRange.cs" />
+    <Compile Include="..\..\src\Performance\HaulRouteIndex.cs" Link="src\HaulRouteIndex.cs" />
+    <Compile Include="..\..\src\Performance\Graphics\RenderScalePolicy.cs" Link="src\RenderScalePolicy.cs" />
     <Compile Include="..\..\src\Update\ReleaseNaming.cs" Link="src\ReleaseNaming.cs" />
     <Compile Include="..\..\src\Update\GitHubRelease.cs" Link="src\GitHubRelease.cs" />
     <Compile Include="..\..\src\Update\ReleaseSelector.cs" Link="src\ReleaseSelector.cs" />

@@ -34,6 +34,26 @@ The game asks you to confirm a resolution change if it can match your Windows de
 
 You can fine-tune the result in Display before choosing **Save** or **Revert**. JLOR leaves your display mode, film grain and chromatic aberration unchanged.
 
+## Performance in v9
+
+JLOR enables the simulation, rendering, save preview and interface fixes by default. Three optional settings trade visual detail for frame time. They start disabled, along with performance logging.
+
+After starting the game once with v9, close it and edit the `[Performance]` section of `BepInEx/config/com.jlor.jumplightodysseyrecontinued.cfg`. Change a value to `true` or `false` and restart the game.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `OptimizeCrew` | On | Reuses job assignment data, indexes deliveries and skips repeated lift and idle crew checks. |
+| `OptimizeEnvironment` | On | Tracks oxygen equipment by room and checks fire spread candidates without repeatedly searching the full list. |
+| `OptimizeFaces` | On | Removes material array allocations during facial updates and corrects the left eye position cache. |
+| `OptimizeSavePreviews` | On | Resizes the save screenshot on the GPU and decodes saved previews on demand. The load screen keeps up to three decoded images. Disable this if a mod needs direct access to every save's screenshot texture. |
+| `OptimizeManifest` | On | Avoids repeated sorting and updates changed cards. Large, uniform mouse-driven lists load cards as you scroll. Controller navigation and opening on a specific crew member keep the full roster. |
+| `ReduceDistantAnimations` | Off | Updates small, distant faces once every four frames during ship management. Body movement, selected characters and portraits keep their usual updates. |
+| `AdaptiveResolution` | Off | Adjusts internal rendering during sustained slowdowns. It targets up to 60 FPS, respects lower frame limits and restores your chosen scale when leaving gameplay. It leaves saved Display settings unchanged. |
+| `LimitCosmeticParticles` | Off | Reduces continuous emission from recognized decorative effects when they exceed a combined budget of 180 particles per second. |
+| `Monitor` | Off | Logs performance samples to `BepInEx/LogOutput.log` every ten seconds and logs individual save timings. |
+
+To compare settings, load the same save, keep the camera and simulation speed steady and look for `Performance v9` in the log. Samples include average FPS, the slowest frame, frames over 50 ms, managed and Unity memory, garbage collections, and average and peak work assignment and hauling times. Save preparation and total request time are logged separately. A standby save may have been prepared earlier.
+
 ## Compatibility with existing saves
 
 This mod is likely compatible with most existing saves, though I suggest you back everything up if you're planning to use an existing save.

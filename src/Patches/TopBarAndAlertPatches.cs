@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using HarmonyLib;
 using LoG.Core.Localization;
 using LoG.LBY.Game;
@@ -30,14 +32,7 @@ namespace JLOR.Patches
         private static readonly FieldInfo? _warningIconCountField =
             AccessTools.Field(typeof(WarningIconUIController), "_count");
 
-        private static readonly FieldInfo? _headingLocField =
-            AccessTools.Field(typeof(SelectableLBYUITooltip), "_headingLoc");
-        private static readonly FieldInfo? _descriptionLocField =
-            AccessTools.Field(typeof(SelectableLBYUITooltip), "_descriptionLoc");
-        private static readonly FieldInfo? _noteLocField =
-            AccessTools.Field(typeof(SelectableLBYUITooltip), "_noteLoc");
-        private static readonly FieldInfo? _flavorTextLocField =
-            AccessTools.Field(typeof(SelectableLBYUITooltip), "_flavorTextLoc");
+        private static readonly ConditionalWeakTable<SelectableLBYUITooltip, List<LocalizeStringEvent>> Localizations = new();
 
         public static void ApplyPatches(Harmony harmony)
         {
@@ -48,6 +43,8 @@ namespace JLOR.Patches
                 if (showTooltipMethod != null)
                 {
                     harmony.Patch(showTooltipMethod, postfix: new HarmonyMethod(typeof(TopBarAndAlertPatches), nameof(ShowTooltip_Postfix)));
+                    harmony.Patch(AccessTools.Method(typeof(TooltipTargetUI), nameof(TooltipTargetUI.InstantShowTooltip)),
+                        postfix: new HarmonyMethod(typeof(TopBarAndAlertPatches), nameof(ShowTooltip_Postfix)));
                     Plugin.LogInfo("Successfully patched TooltipTargetUI.ShowTooltip");
                 }
                 else
@@ -147,19 +144,11 @@ namespace JLOR.Patches
             if (tooltip == null) return;
             try
             {
-                (_headingLocField?.GetValue(tooltip) as LocalizeStringEvent)?.RefreshString();
-                (_descriptionLocField?.GetValue(tooltip) as LocalizeStringEvent)?.RefreshString();
-                (_noteLocField?.GetValue(tooltip) as LocalizeStringEvent)?.RefreshString();
-                (_flavorTextLocField?.GetValue(tooltip) as LocalizeStringEvent)?.RefreshString();
-
-                var allLocs = tooltip.GetComponentsInChildren<LocalizeStringEvent>(true);
-                if (allLocs != null)
-                {
-                    foreach (var loc in allLocs)
-                    {
-                        loc?.RefreshString();
-                    }
-                }
+                // Include the four standard fields and any extra labels once each.
+                var labels = Localizations.GetOrCreateValue(tooltip);
+                tooltip.GetComponentsInChildren(true, labels);
+                foreach (var label in labels)
+                    if (label != null) label.RefreshString();
             }
             catch (Exception ex)
             {
@@ -203,6 +192,8 @@ namespace JLOR.Patches
             {
                 if (__instance.LBYUITooltip is SelectableLBYUITooltip selectableTooltip)
                 {
+                    // ShowTooltip and InstantShowTooltip apply the latest parameters on demand.
+                    if (!__instance.IsShowing) return false;
                     if (__instance.TooltipData is SelectableTooltipParamData paramData)
                     {
                         selectableTooltip.TooltipParamData = paramData;
@@ -220,7 +211,7 @@ namespace JLOR.Patches
         }
 
         /// <summary>
-        /// Ensures that alert icons properly clear their text when count reaches 0 and sync their tooltips immediately.
+        /// The game already calls OnTooltipDataChanged. Only the empty count needs fixing here.
         /// </summary>
         public static void SetCount_Postfix(WarningIconUIController __instance, int count)
         {
@@ -232,17 +223,6 @@ namespace JLOR.Patches
                     {
                         tmpText.text = string.Empty;
                     }
-                }
-
-                var toggleTooltipTarget = __instance.GetComponent<LBYUIToggleTooltipTargetUI>();
-                if (toggleTooltipTarget != null && toggleTooltipTarget.LBYUITooltip is SelectableLBYUITooltip selectableTooltip)
-                {
-                    if (toggleTooltipTarget.TooltipData is SelectableTooltipParamData tooltipData)
-                    {
-                        selectableTooltip.TooltipParamData = tooltipData;
-                    }
-                    selectableTooltip.UpdateTooltipText();
-                    RefreshTooltipLocalization(selectableTooltip);
                 }
             }
             catch (Exception ex)

@@ -3,6 +3,7 @@ using BepInEx;
 using BepInEx.Logging;
 using HarmonyLib;
 using JLOR.Patches;
+using JLOR.Performance;
 using JLOR.UI;
 using JLOR.Update;
 using LoG.LBY.Game;
@@ -54,6 +55,9 @@ namespace JLOR
             string banner = $"=== {PLUGIN_NAME} (build {BuildInfo.Version}) Initializing ===";
             LogInfo(banner);
 
+            try { PerformanceSettings.Initialize(Config); }
+            catch (Exception ex) { LogWarning($"Could not read all performance options. Using remaining defaults. {ex.Message}"); }
+
             try
             {
                 _harmony = new Harmony(PLUGIN_GUID);
@@ -74,11 +78,13 @@ namespace JLOR
             UpdateSettings.Initialize(Config);
             LogInfo($"Auto-update is {(UpdateSettings.Enabled ? "enabled" : "disabled")} (config: Updates/AutoUpdate).");
             UpdateRunner.Spawn();
+            PerformanceRunner.Spawn();
             JLOR.Setup.BepInExSetupPrompt.Initialize();
         }
 
         private static void OnSceneLoaded(Scene scene, LoadSceneMode mode)
         {
+            PerformanceRunner.Spawn();
             LogInfo($"SceneLoaded: '{scene.name}' (mode: {mode})");
             if (!string.IsNullOrEmpty(scene.name) && scene.name.IndexOf("MainMenu", StringComparison.OrdinalIgnoreCase) >= 0)
             {

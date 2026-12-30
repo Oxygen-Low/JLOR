@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Reflection;
 using HarmonyLib;
-using LoG.Core.Injection;
 using LoG.LBY.Game;
-using UnityEngine;
 
 namespace JLOR.Patches
 {
@@ -115,49 +112,14 @@ namespace JLOR.Patches
         }
 
         public static bool StartIndividualFire_Prefix(
-            LevelFireManager __instance,
-            CellCoordinate cell)
+            DeckController ____deck)
         {
-            try
-            {
-                var deckField = AccessTools.Field(typeof(LevelFireManager), "_deck");
-                var deck = deckField?.GetValue(__instance) as DeckController;
-                if (deck == null || deck.RoomCollection == null)
-                {
-                    return false;
-                }
-            }
-            catch (Exception ex)
-            {
-                Plugin.LogWarning($"Error in StartIndividualFire_Prefix: {ex.Message}");
-                return false;
-            }
-
-            return true;
+            return ____deck != null && ____deck.RoomCollection != null;
         }
 
-        public static bool OnConfirmedPendingBuildModeChanges_Prefix(LevelFireManager __instance)
+        public static bool OnConfirmedPendingBuildModeChanges_Prefix(List<FireEntity> ____activeFireSegments)
         {
-            try
-            {
-                var firesField = AccessTools.Field(typeof(LevelFireManager), "_activeFires");
-                var activeFires = firesField?.GetValue(__instance) as System.Collections.IList;
-                if (activeFires != null)
-                {
-                    for (int i = activeFires.Count - 1; i >= 0; i--)
-                    {
-                        var fire = activeFires[i];
-                        if (fire == null)
-                        {
-                            activeFires.RemoveAt(i);
-                        }
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Plugin.LogWarning($"Error in OnConfirmedPendingBuildModeChanges_Prefix: {ex.Message}");
-            }
+            ____activeFireSegments?.RemoveAll(fire => fire == null);
             return true;
         }
     }
