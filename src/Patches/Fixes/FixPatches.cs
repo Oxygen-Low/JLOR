@@ -11,6 +11,7 @@ namespace JLOR.Patches.Fixes
             typeof(SpacecraftBayWarningPatch),
             typeof(HangarBayWarningPatch),
             typeof(RobotChessPatch),
+            typeof(HamGrumblePatch),
             typeof(HaulAgeResetPatch),
             typeof(HaulOrderPatch),
         };

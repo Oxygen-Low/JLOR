@@ -30,6 +30,22 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Reference Include="AK.Wwise.Unity.API">
+      <HintPath>refs\AK.Wwise.Unity.API.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AK.Wwise.Unity.API.WwiseTypes">
+      <HintPath>refs\AK.Wwise.Unity.API.WwiseTypes.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="AK.Wwise.Unity.Timeline">
+      <HintPath>refs\AK.Wwise.Unity.Timeline.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.DirectorModule">
+      <HintPath>refs\UnityEngine.DirectorModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
     <Reference Include="UnityEngine.AnimationModule">
       <HintPath>refs\UnityEngine.AnimationModule.dll</HintPath>
       <Private>false</Private>
